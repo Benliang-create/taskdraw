@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>🎴 TaskDraw</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <!-- 主页面 -->
+        <div id="main-view" class="view active">
+            <div class="top-bar">
+                <div class="archive" id="archive">
+                    <div class="archive-icon">📥</div>
+                    <div class="archive-count" id="archive-count">0</div>
+                </div>
+            </div>
+            
+            <div class="center-section">
+                <div class="current-task" id="current-task">
+                    <div class="current-task-content" id="current-task-content"></div>
+                    <button class="btn btn-success" id="complete-btn">✅ 完成</button>
+                </div>
+                
+                <div class="deck-area" id="deck-area">
+                    <div class="tagline">选择困难？随便抽一张</div>
+                    <div class="deck" id="deck">
+                        <div class="deck-cards" id="deck-cards"></div>
+                    </div>
+                    <div class="deck-info"><span id="deck-count">0</span> 张</div>
+                </div>
+            </div>
+            
+            <div class="bottom-section">
+                <div class="add-task-form">
+                    <input type="text" id="new-task-input" placeholder="添加任务..." maxlength="50">
+                    <button class="btn-add" id="add-task-btn">+</button>
+                </div>
+                <button class="btn-text" id="manage-btn">管理卡牌</button>
+            </div>
+        </div>
+        
+        <!-- 归档 -->
+        <div id="archive-view" class="view">
+            <div class="archive-header">
+                <button class="btn-text" id="archive-back">← 返回</button>
+                <span>今日完成</span>
+                <button class="btn-text btn-clear" id="archive-clear">🧹</button>
+            </div>
+            <div class="archive-list" id="archive-list"></div>
+        </div>
+        
+        <!-- 选卡 -->
+        <div id="spread-view" class="view">
+            <div class="spread-container">
+                <div class="spread-title">选一张</div>
+                <div class="cards-spread" id="cards-spread"></div>
+                <button class="btn-text" id="back-to-main">返回</button>
+            </div>
+        </div>
+        
+        <!-- 翻牌结果 -->
+        <div id="result-view" class="view">
+            <div class="result-container">
+                <div class="result-card" id="result-card">
+                    <div class="result-card-inner">
+                        <div class="result-card-back">✦</div>
+                        <div class="result-card-front">
+                            <div class="result-task" id="result-task"></div>
+                            <div class="result-desc" id="result-desc"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="result-actions">
+                    <button class="btn btn-primary" id="accept-btn">开始</button>
+                    <button class="btn-text" id="reroll-btn">换一张 (<span id="reroll-left">3</span>)</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 管理 -->
+        <div id="manage-view" class="view">
+            <div class="manage-header">
+                <button class="btn-text" id="back-btn">← 返回</button>
+                <span>管理卡牌</span>
+            </div>
+            <div class="task-list" id="task-list"></div>
+        </div>
+        
+        <!-- 庆祝 -->
+        <div id="celebrate-view" class="view">
+            <div class="celebrate-container">
+                <div class="celebrate-emoji" id="celebrate-emoji">🎉</div>
+                <div class="celebrate-text" id="celebrate-text">太棒了！</div>
+                <button class="btn btn-primary" id="continue-btn">继续</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="flying-cards-container" id="flying-cards-container"></div>
+    
+    <script src="app.js"></script>
+    <!-- Vercel Analytics (only works on Vercel) -->
+    <script defer src="/_vercel/insights/script.js"></script>
+    <!-- Cloudflare Web Analytics -->
+    <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "059012af1f784b3a9f79045232da4ebf"}'></script>
+</body>
+</html>
